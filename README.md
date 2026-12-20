@@ -26,7 +26,7 @@ J ve Z harfleri hareketli olduğu için kapsam dışıdır (24 sınıf).
 
 ## Yöntem
 1. MediaPipe Hands ile 21 el noktası çıkarılır ve bilek noktasına göre normalize edilir (63 özellik).
-2. Görüntüler kareye tamamlanıp etrafına boşluk eklenir. Bu adım, ilk veri setinde el tespit oranını %39,7'den %60,6'ya çıkardı.
+2. Görüntüler kareye tamamlanıp etrafına boşluk eklenir. Bu adım ve tespit eşiğinin 0,5'ten 0,2'ye düşürülmesi birlikte, ilk veri setinde el tespit oranını %39,7'den %60,6'ya çıkardı; ikisinin katkısı ayrı ölçülmedi.
 3. Harf başına en fazla 800 örnek alınarak sınıflar dengelenir (18.663 örnek).
 4. Random Forest ve MLP karşılaştırılır (%80 eğitim / %20 test).
 5. Eğitimde kullanılmayan ikinci veri setiyle bağımsız test yapılır.
@@ -75,7 +75,7 @@ Gelir modeli: bireyler için freemium abonelik; hastane, belediye, okul gibi kur
 
 ## Sınırlılıklar
 - Eğitim verisi 3 kişiden toplandı. Rastgele bölmede aynı kişilerin görüntüleri hem eğitime hem teste düşebildiği için %97,8 iyimser bir rakamdır. Bağımsız test (%84,0) ve canlı deneme (16/20) yeni kullanıcılarda daha düşük doğruluk beklenmesi gerektiğini gösteriyor.
-- Eğitim setinde görüntülerin çoğunda MediaPipe eli bulamadı (%60,6 tespit). Bulunamayan görüntüler eğitime girmedi.
+- Eğitim setindeki görüntülerin yaklaşık %39'unda MediaPipe eli bulamadı (%60,6 tespit). Bulunamayan görüntüler eğitime girmedi.
 - Canlı deneme yalnızca 20 harfle ve tek kişiyle yapıldı, kesin bir doğruluk tahmini için yetersizdir.
 - ASL kullanıldı, Türk İşaret Dili'ne doğrudan uygun değildir.
 - Yalnızca sabit harfler desteklenir.
@@ -85,4 +85,5 @@ Türk İşaret Dili verisiyle yeniden eğitim, kullanıcıdan örnek toplayarak 
 
 ## Not
 Kod geliştirme sürecinde yapay zekâ asistanı (Claude) desteği alınmıştır.
+
 
