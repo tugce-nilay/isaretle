@@ -37,6 +37,25 @@ J ve Z harfleri hareketli olduğu için kapsam dışıdır (24 sınıf).
     venv\Scripts\activate
     pip install -r requirements.txt
 
+## Veri hazırlama
+İki veri seti de Mendeley'den iç içe zip olarak iniyor. Zip'ler `data\` altına
+aşağıdaki yollara açılmalıdır (ilk zip'ten çıkan `Root.zip` ve
+`ASL Alphabet Dataset Cabana 2025.zip` dosyalarına dokunmadan):
+
+- Eğitim: `data\asl\Images of American Sign Language (ASL) Alphabet Gestures\Root.zip`
+- Bağımsız test: `data\asl2\American Sign Language Alphabet Dataset\ASL Alphabet Dataset Cabana 2025.zip`
+
+Windows'un `tar` komutu `Root.zip`'i "Damaged Zip archive" hatasıyla açamadığı için
+betikler zip'i doğrudan .NET ile okuyup yalnızca gereken görüntüleri çıkarır:
+
+    powershell -ExecutionPolicy Bypass -File scripts\prepare_train_data.ps1 -Zip "data\asl\Images of American Sign Language (ASL) Alphabet Gestures\Root.zip"
+    powershell -ExecutionPolicy Bypass -File scripts\prepare_external_data.ps1 -Zip "data\asl2\American Sign Language Alphabet Dataset\ASL Alphabet Dataset Cabana 2025.zip"
+
+Eğitim betiği zip'teki `Type_01_(Raw_Gesture)` klasöründen (ham el fotoğrafları)
+her harften en fazla 1500 görüntüyü `data\asl_raw_big` altına çıkarır. Test betiği
+`__MACOSX` çöp klasörünü atlayıp her harften en fazla 300 görüntüyü
+`data\asl2_raw` altına çıkarır.
+
 ## Çalıştırma
     python extract_features.py --data_dir data\asl_raw_big --out features.csv --per_class 1500
     python train.py --csv features.csv
@@ -44,7 +63,6 @@ J ve Z harfleri hareketli olduğu için kapsam dışıdır (24 sınıf).
     python evaluate_external.py --csv features_external.csv
     streamlit run app.py
     python -m pytest
-
 ## Sonuçlar
 Aynı veri seti içinde rastgele bölme (3.733 test örneği, 24 sınıf):
 
@@ -85,5 +103,6 @@ Türk İşaret Dili verisiyle yeniden eğitim, kullanıcıdan örnek toplayarak 
 
 ## Not
 Kod geliştirme sürecinde yapay zekâ asistanı (Claude) desteği alınmıştır.
+
 
 
