@@ -1,0 +1,18 @@
+{
+  "best_model": "MLP",
+  "cap_per_class": 800,
+  "n_samples": 18663,
+  "n_classes": 24,
+  "n_train": 14930,
+  "n_test": 3733,
+  "models": {
+    "RandomForest": {
+      "accuracy": 0.9778,
+      "macro_f1": 0.9774
+    },
+    "MLP": {
+      "accuracy": 0.9775,
+      "macro_f1": 0.9775
+    }
+  }
+}

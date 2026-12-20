@@ -1,0 +1,9 @@
+﻿mediapipe==0.10.21
+numpy<2
+opencv-python
+scikit-learn
+pandas
+matplotlib
+joblib
+streamlit
+pytest
